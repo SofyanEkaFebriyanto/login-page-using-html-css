@@ -116,3 +116,22 @@ body {
     cursor: pointer;
     text-decoration: underline;
 }
+
+.input-box input:focus-visible,
+.wrapper .btn:focus-visible,
+.remember-forget input:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.form-msg {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: #fff;
+    text-align: center;
+}
+
+.soon {
+    opacity: 0.65;
+    font-size: 0.85em;
+}

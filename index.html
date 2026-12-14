@@ -13,25 +13,33 @@
     </head>
     <body>
         <div class="wrapper">
-            <form action="">
+            <form id="login-form">
                 <h1>LOGIN</h1>
                 <div class="input-box">
-                    <input type="text" placeholder="username" required="" />
+                    <input type="text" placeholder="username" required="" aria-label="Username" autocomplete="username" />
                     <i class="bx bxs-user"></i>
                 </div>
                 <div class="input-box">
-                    <input type="password" placeholder="password" required="" />
+                    <input type="password" placeholder="password" required="" aria-label="Password" autocomplete="current-password" />
                     <i class="bx bxs-lock"></i>
                 </div>
                 <div class="remember-forget">
                     <label><input type="checkbox" /> Remember me</label>
-                    <a href="#">Forgot password?</a>
+                    <!-- TODO(demo): wire to a real password-reset route when an auth backend exists. Placeholder link per antislop R-26. -->
+                    <a href="#login-form">Forgot password? <span class="soon">(soon)</span></a>
                 </div>
                 <button type="submit" class="btn">Login</button>
                 <div class="register-link">
-                    <p>Don't have an account? <a href="#">Register</a></p>
+                    <p>Don't have an account? <a href="#login-form">Register <span class="soon">(soon)</span></a></p>
                 </div>
+                            <p id="form-msg" class="form-msg" role="status" aria-live="polite"></p>
             </form>
         </div>
+            <script>
+            document.getElementById("login-form").addEventListener("submit", function (event) {
+                event.preventDefault();
+                document.getElementById("form-msg").textContent = "Demo UI only: login belum terhubung ke server.";
+            });
+        </script>
     </body>
 </html>
